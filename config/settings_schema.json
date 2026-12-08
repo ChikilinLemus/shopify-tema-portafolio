@@ -1449,6 +1449,17 @@
         "id": "cart_color_scheme",
         "label": "t:sections.all.colors.label",
         "default": "scheme-1"
+      },
+      {
+        "type": "header",
+        "content": "Envío gratis"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Monto mínimo para envío gratis",
+        "info": "En la moneda de la tienda. Pon 0 para ocultar la barra.",
+        "default": 500
       }
     ]
   },

@@ -76,6 +76,7 @@
           </span>
         </button>
       </div>
+      <div class="drawer__free-shipping">{% render 'free-shipping-bar' %}</div>
       <cart-drawer-items
         view-event-payload="{{ cart | standard_event_data: 'view', context: 'dialog' | escape }}"
         view-event-trigger="manual"

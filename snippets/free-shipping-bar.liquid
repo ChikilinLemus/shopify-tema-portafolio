@@ -1,0 +1,63 @@
+{%- comment -%}
+  Barra de "te faltan $X para envío gratis".
+  Liquid pinta el estado inicial; assets/free-shipping-bar.js lo actualiza cuando cambia el carrito.
+{%- endcomment -%}
+
+{%- assign threshold = settings.free_shipping_threshold | times: 100 -%}
+
+{%- if threshold > 0 -%}
+  {%- assign remaining = threshold | minus: cart.total_price -%}
+
+  <script src="{{ 'free-shipping-bar.js' | asset_url }}" defer="defer"></script>
+
+  <free-shipping-bar class="free-shipping-bar" data-threshold="{{ threshold }}" data-money-format="{{ shop.money_format | escape }}">
+    <p class="free-shipping-bar__text" aria-live="polite">
+      {%- if remaining > 0 -%}
+        Te faltan <strong>{{ remaining | money }}</strong> para el envío gratis
+      {%- else -%}
+        ¡Ya tienes envío gratis!
+      {%- endif -%}
+    </p>
+    <progress class="free-shipping-bar__progress" max="{{ threshold }}" value="{{ cart.total_price }}"></progress>
+  </free-shipping-bar>
+{%- endif -%}
+
+{% stylesheet %}
+    .free-shipping-bar {
+      display: block;
+      margin: 0 0 2rem;
+    }
+
+    cart-drawer.is-empty .drawer__free-shipping,
+    cart-items.is-empty .free-shipping-bar {
+      display: none;
+    }
+
+    .free-shipping-bar__text {
+      margin: 0 0 0.8rem;
+      font-size: 1.4rem;
+    }
+
+    .free-shipping-bar__progress {
+      width: 100%;
+      height: 0.8rem;
+      appearance: none;
+      border: none;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: rgba(var(--color-foreground), 0.1);
+    }
+
+    .free-shipping-bar__progress::-webkit-progress-bar {
+      background: rgba(var(--color-foreground), 0.1);
+    }
+
+    .free-shipping-bar__progress::-webkit-progress-value {
+      background: rgb(var(--color-button));
+      transition: width 0.3s ease;
+    }
+
+    .free-shipping-bar__progress::-moz-progress-bar {
+      background: rgb(var(--color-button));
+    }
+{% endstylesheet %}
