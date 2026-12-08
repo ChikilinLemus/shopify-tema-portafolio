@@ -2,7 +2,7 @@
   Banner de promoción: imagen + título + texto + botón, todo editable desde el editor de temas.
 {%- endcomment -%}
 
-<div class="color-{{ section.settings.color_scheme }} gradient">
+<div class="promo-banner-wrapper color-{{ section.settings.color_scheme }} gradient">
   <div class="promo-banner page-width">
     {%- if section.settings.image != blank -%}
       {{
@@ -42,8 +42,23 @@
     display: grid;
     gap: 3rem;
     align-items: center;
+  }
+
+  /* El padding va en el contenedor externo: .page-width de Dawn redefine el padding del interno. */
+  .promo-banner-wrapper {
     padding-top: 4rem;
     padding-bottom: 4rem;
+  }
+
+  .promo-banner__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .promo-banner__content > * {
+    margin: 0;
   }
 
   .promo-banner__image {
@@ -91,7 +106,8 @@
     {
       "type": "url",
       "id": "button_link",
-      "label": "Enlace del botón"
+      "label": "Enlace del botón",
+      "default": "/collections/all"
     },
     {
       "type": "color_scheme",
