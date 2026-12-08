@@ -57,6 +57,7 @@
       "type": "promo-banner",
       "name": "Banner de promoción",
       "settings": {
+        "image": "shopify://shop_images/5._RandomElias-2.jpg",
         "heading": "Envío gratis este fin de semana",
         "text": "<p>En todas las compras mayores a $500.</p>",
         "button_label": "Comprar ahora",
